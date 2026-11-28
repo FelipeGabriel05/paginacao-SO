@@ -78,7 +78,7 @@ function optimal(Lista_page, total_frames) {
                 vetor_count[k] = count;
             }
 
-            let ponteiro = escolheIndice(vetor_count);
+            let ponteiro = escolheIndice(vetor_count, frames);
 
             // O frame apontado pelo ponteiro será substituído
             frameAlterado = ponteiro;
@@ -150,20 +150,53 @@ function encontraIndice(Lista, i_atual, pagina) {
     return -1;
 }
 
-function escolheIndice(Lista) {
-    let maior = -1;
+function escolheIndice(Lista, frames) {
+
     let pos = 0;
-    for(let i = 0; i < Lista.length; i++) {
-        // Página que nunca mais será usada
-        if(Lista[i] === -1) {
-            return i;
+
+    for (let i = 1; i < Lista.length; i++) {
+
+        // A página do frame i nunca mais será usada.
+        // Se a página atual não tiver essa condição,
+        // o frame i é uma vítima melhor.
+        if (Lista[i] === -1 && Lista[pos] !== -1) {
+            pos = i;
+            continue;
         }
 
-        if(Lista[i] > maior) {
-            maior = Lista[i];
-            pos = i; 
+        // As duas nunca mais serão usadas.
+        // Desempate: residente há mais tempo.
+        if (
+            Lista[i] === -1 &&
+            Lista[pos] === -1 &&
+            frames[i].carregadaEm <
+            frames[pos].carregadaEm
+        ) {
+            pos = i;
+            continue;
+        }
+
+        // Nenhuma das duas é usada novamente.
+        if (Lista[i] === -1 || Lista[pos] === -1) {
+            continue;
+        }
+
+        // A página do frame i será usada mais tarde.
+        if (Lista[i] > Lista[pos]) {
+            pos = i;
+        }
+
+        // Mesmo momento de utilização.
+        // Desempate: residente há mais tempo.
+        else if (
+            Lista[i] === Lista[pos] &&
+            frames[i].carregadaEm <
+            frames[pos].carregadaEm
+        ) {
+            pos = i;
         }
     }
+
     return pos;
 }
 

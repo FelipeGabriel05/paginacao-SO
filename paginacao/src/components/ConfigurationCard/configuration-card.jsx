@@ -10,6 +10,7 @@ import clock from "../../pagination/algorithms/clock";
 import lfu from "../../pagination/algorithms/lfu";
 import lru from "../../pagination/algorithms/lru";
 import mfu from "../../pagination/algorithms/mfu";
+import nru from "../../pagination/algorithms/nru";
 
 const ConfigurationCard = () => {
     const [algoritmo, setAlgoritmo] = useState("FIFO");
@@ -66,6 +67,10 @@ const ConfigurationCard = () => {
                 case "MFU":
                     resultado = mfu(listaPages, frames);
                     break;
+
+                case "NRU":
+                    resultado = nru(listaPages, frames);
+                    break; 
                 
                 default:
                     console.error("Algoritmo não implementado:", algoritmo);
