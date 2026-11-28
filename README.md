@@ -22,7 +22,6 @@ O sistema permite:
 
 - Selecionar o algoritmo de substituição;
 - Informar a quantidade de frames disponíveis;
-- Carregar arquivos de referências com extensão `.trace`;
 - Simular a execução das referências;
 - Identificar acertos e faltas de página;
 - Realizar substituições de acordo com o algoritmo selecionado;
@@ -104,7 +103,7 @@ Assim como no LFU, o contador é reiniciado quando a página é carregada novame
 
 ## Arquivos `.trace`
 
-As referências de páginas são armazenadas em arquivos de texto com extensão `.trace`.
+Em nossa interface há 3 exemplos tirados da descrição do trabalho para testar os algoritmos denominados como traço
 
 Cada linha representa uma referência e pode conter somente o número da página ou o número acompanhado do tipo de operação.
 
@@ -114,7 +113,6 @@ Exemplo:
 7
 0 R
 1 W
-# comentário
 2
 3 R
 ```
@@ -124,7 +122,6 @@ Onde:
 - `R` representa uma operação de leitura;
 - `W` representa uma operação de escrita;
 - Uma referência sem letra representa uma operação de leitura;
-- Linhas iniciadas com `#` são comentários e devem ser ignoradas.
 
 A informação de escrita é utilizada para controlar o bit de modificação e contabilizar as escritas em disco quando uma página modificada é removida da memória.
 
@@ -373,13 +370,13 @@ A visualização passo a passo utiliza o histórico gerado pelo algoritmo. Dessa
 
 ## Traços utilizados nos testes
 
-O projeto deverá funcionar com diferentes arquivos `.trace`, sem ficar limitado aos exemplos fornecidos no enunciado.
+O projeto deverá funcionar com diferentes exemplos, sem ficar limitado aos exemplos fornecidos no enunciado.
 
-Entre os arquivos utilizados nos testes estão:
+Entre os exemplos utilizados nos testes estão:
 
-- `silberschatz2001.trace`
-- `belady.trace`
-- `escritas.trace`
+- `silberschatz2001.trace`  => [`Traço 1`]
+- `belady.trace`            => [`Traço 2 (Anomalia de Belady)`]
+- `escritas.trace`          => [`Traço 3 (Acessos de Escrita)`]
 
 O arquivo `silberschatz2001.trace` possui 20 referências e é utilizado para comparar os algoritmos com 3 e 4 frames.
 
