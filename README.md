@@ -374,9 +374,9 @@ O projeto deverá funcionar com diferentes exemplos, sem ficar limitado aos exem
 
 Entre os exemplos utilizados nos testes estão:
 
-- `silberschatz2001.trace`  => [`Traço 1`]
-- `belady.trace`            => [`Traço 2 (Anomalia de Belady)`]
-- `escritas.trace`          => [`Traço 3 (Acessos de Escrita)`]
+- `silberschatz2001.trace`  => `Traço 1`
+- `belady.trace`            => `Traço 2 (Anomalia de Belady)`
+- `escritas.trace`          => `Traço 3 (Acessos de Escrita)`
 
 O arquivo `silberschatz2001.trace` possui 20 referências e é utilizado para comparar os algoritmos com 3 e 4 frames.
 
